@@ -1,0 +1,1563 @@
+2025-07-29 10:45:47.192 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/patient - null null
+2025-07-29 10:45:47.200 +05:30 [INF] CORS policy execution successful.
+2025-07-29 10:45:47.201 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.PatientController.GetAllPatients (HealtcareApi)'
+2025-07-29 10:45:47.203 +05:30 [INF] Route matched with {action = "GetAllPatients", controller = "Patient"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Patient]]] GetAllPatients() on controller HealtcareApi.Controllers.PatientController (HealtcareApi).
+2025-07-29 10:45:48.002 +05:30 [INF] Executed DbCommand (796ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[PatientId], [p].[Address], [p].[CreatedAt], [p].[DateOfBirth], [p].[Email], [p].[FirstName], [p].[Gender], [p].[LastName], [p].[PhoneNumber]
+FROM [Patients] AS [p]
+2025-07-29 10:45:48.004 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Patient, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 10:45:48.006 +05:30 [INF] Executed action HealtcareApi.Controllers.PatientController.GetAllPatients (HealtcareApi) in 802.3085ms
+2025-07-29 10:45:48.007 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.PatientController.GetAllPatients (HealtcareApi)'
+2025-07-29 10:45:48.008 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/patient - 200 null application/json; charset=utf-8 815.924ms
+2025-07-29 14:47:41.311 +05:30 [INF] Executed DbCommand (13ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-07-29 14:47:41.369 +05:30 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2025-07-29 14:47:41.395 +05:30 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2025-07-29 14:47:41.474 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2025-07-29 14:47:41.487 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-07-29 14:47:41.492 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-07-29 14:47:41.501 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-07-29 14:47:41.513 +05:30 [INF] Applying migration '20250729091704_AddUsernameAndPassword'.
+2025-07-29 14:47:41.538 +05:30 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABLE [Doctors] ADD [Password] nvarchar(max) NOT NULL DEFAULT N'';
+2025-07-29 14:47:41.546 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABLE [Doctors] ADD [Username] nvarchar(max) NOT NULL DEFAULT N'';
+2025-07-29 14:47:41.552 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20250729091704_AddUsernameAndPassword', N'9.0.6');
+2025-07-29 14:47:41.561 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2025-07-29 15:00:53.041 +05:30 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-07-29 15:00:53.101 +05:30 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2025-07-29 15:00:53.123 +05:30 [INF] Executed DbCommand (18ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2025-07-29 15:00:53.197 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2025-07-29 15:00:53.207 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-07-29 15:00:53.212 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-07-29 15:00:53.221 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-07-29 15:00:53.232 +05:30 [INF] Applying migration '20250729093042_RemoveUsernameAndPassword'.
+2025-07-29 15:00:53.278 +05:30 [INF] Executed DbCommand (33ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @var sysname;
+SELECT @var = [d].[name]
+FROM [sys].[default_constraints] [d]
+INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+WHERE ([d].[parent_object_id] = OBJECT_ID(N'[Doctors]') AND [c].[name] = N'Password');
+IF @var IS NOT NULL EXEC(N'ALTER TABLE [Doctors] DROP CONSTRAINT [' + @var + '];');
+ALTER TABLE [Doctors] DROP COLUMN [Password];
+2025-07-29 15:00:53.296 +05:30 [INF] Executed DbCommand (13ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @var1 sysname;
+SELECT @var1 = [d].[name]
+FROM [sys].[default_constraints] [d]
+INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+WHERE ([d].[parent_object_id] = OBJECT_ID(N'[Doctors]') AND [c].[name] = N'Username');
+IF @var1 IS NOT NULL EXEC(N'ALTER TABLE [Doctors] DROP CONSTRAINT [' + @var1 + '];');
+ALTER TABLE [Doctors] DROP COLUMN [Username];
+2025-07-29 15:00:53.301 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20250729093042_RemoveUsernameAndPassword', N'9.0.6');
+2025-07-29 15:00:53.308 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2025-07-29 15:01:59.466 +05:30 [INF] User profile is available. Using 'C:\Users\abhishek.suryavanshi\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-07-29 15:01:59.648 +05:30 [INF] Now listening on: http://localhost:5261
+2025-07-29 15:01:59.651 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-07-29 15:01:59.652 +05:30 [INF] Hosting environment: Development
+2025-07-29 15:01:59.652 +05:30 [INF] Content root path: C:\Users\abhishek.suryavanshi\Desktop\Abhishek\HealtcareApi\HealtcareApi
+2025-07-29 15:20:31.819 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/register - null null
+2025-07-29 15:20:31.843 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:20:31.854 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/register - 204 null null 36.1142ms
+2025-07-29 15:20:31.867 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/register - application/json 86
+2025-07-29 15:20:31.870 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:20:31.871 +05:30 [WRN] Failed to determine the https port for redirect.
+2025-07-29 15:20:31.913 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Register (HealtcareApi)'
+2025-07-29 15:20:31.930 +05:30 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Register(HealtcareApi.Dtos.User.CreateUserDtos) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:20:33.044 +05:30 [INF] Executed DbCommand (34ms) [Parameters=[@__request_Email_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Email] = @__request_Email_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-07-29 15:20:33.079 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Username] = @__request_Username_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-07-29 15:20:33.300 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (Size = 4000), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2), @p5='?' (Size = 4000), @p6='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([CreatedAt], [Email], [PasswordHash], [RefreshToken], [RefreshTokenExpiry], [Role], [Username])
+OUTPUT INSERTED.[UserId]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+2025-07-29 15:20:33.329 +05:30 [INF] Executing CreatedAtActionResult, writing value of type 'HealtcareApi.Dtos.User.UserDtos'.
+2025-07-29 15:20:33.359 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Register (HealtcareApi) in 1424.0963ms
+2025-07-29 15:20:33.360 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Register (HealtcareApi)'
+2025-07-29 15:20:33.370 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/register - 201 null application/json; charset=utf-8 1502.4141ms
+2025-07-29 15:20:48.052 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:20:48.054 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:20:48.055 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 2.1972ms
+2025-07-29 15:20:48.060 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:20:48.061 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:20:48.064 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:20:48.072 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:20:48.169 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:20:48.257 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:20:48.332 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:20:48.357 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:20:48.360 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:20:48.362 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 289.2565ms
+2025-07-29 15:20:48.362 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:20:48.363 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 302.7898ms
+2025-07-29 15:21:26.316 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:21:26.317 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:21:26.318 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 2.0539ms
+2025-07-29 15:21:26.321 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 40
+2025-07-29 15:21:26.322 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:21:26.327 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:21:26.327 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:21:26.392 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:21:26.469 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:21:26.544 +05:30 [INF] User Abhishek logged in successfully.
+2025-07-29 15:21:26.549 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:21:26.550 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:21:26.550 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 222.4515ms
+2025-07-29 15:21:26.551 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:21:26.551 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 229.881ms
+2025-07-29 15:21:26.569 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/user - null null
+2025-07-29 15:21:26.570 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:21:26.570 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-29 15:21:26.574 +05:30 [INF] Route matched with {action = "GetUsers", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetUsers() on controller HealtcareApi.Controllers.UserController (HealtcareApi).
+2025-07-29 15:21:26.589 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+2025-07-29 15:21:26.593 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+ListSelectIterator`2[[HealtcareApi.Models.User, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[HealtcareApi.Dtos.User.UserDtos, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 15:21:26.597 +05:30 [INF] Executed action HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi) in 21.8914ms
+2025-07-29 15:21:26.597 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-29 15:21:26.598 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/user - 200 null application/json; charset=utf-8 28.8184ms
+2025-07-29 15:22:12.050 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:22:12.051 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:22:12.052 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 2.1699ms
+2025-07-29 15:22:12.054 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 37
+2025-07-29 15:22:12.055 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:22:12.056 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:22:12.057 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:22:12.061 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:22:12.221 +05:30 [INF] Executing UnauthorizedObjectResult, writing value of type '<>f__AnonymousType1`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-07-29 15:22:12.228 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 170.3531ms
+2025-07-29 15:22:12.228 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:22:12.229 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 401 null application/json; charset=utf-8 174.6089ms
+2025-07-29 15:22:18.381 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:22:18.381 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:22:18.381 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 0.7331ms
+2025-07-29 15:22:18.383 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:22:18.384 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:22:18.384 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:22:18.384 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:22:18.386 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:22:18.495 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:22:18.585 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:22:18.588 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:22:18.589 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:22:18.589 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 205.1469ms
+2025-07-29 15:22:18.590 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:22:18.590 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 206.8905ms
+2025-07-29 15:23:09.499 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/user - null null
+2025-07-29 15:23:09.500 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:23:09.500 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-29 15:23:09.501 +05:30 [INF] Route matched with {action = "GetUsers", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetUsers() on controller HealtcareApi.Controllers.UserController (HealtcareApi).
+2025-07-29 15:23:09.504 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+2025-07-29 15:23:09.506 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+ListSelectIterator`2[[HealtcareApi.Models.User, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[HealtcareApi.Dtos.User.UserDtos, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 15:23:09.506 +05:30 [INF] Executed action HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi) in 5.2862ms
+2025-07-29 15:23:09.507 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-29 15:23:09.507 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/user - 200 null application/json; charset=utf-8 8.0842ms
+2025-07-29 15:23:10.287 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/user - null null
+2025-07-29 15:23:10.287 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:23:10.288 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-29 15:23:10.289 +05:30 [INF] Route matched with {action = "GetUsers", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetUsers() on controller HealtcareApi.Controllers.UserController (HealtcareApi).
+2025-07-29 15:23:10.292 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+2025-07-29 15:23:10.294 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+ListSelectIterator`2[[HealtcareApi.Models.User, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[HealtcareApi.Dtos.User.UserDtos, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 15:23:10.294 +05:30 [INF] Executed action HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi) in 4.4317ms
+2025-07-29 15:23:10.295 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-29 15:23:10.296 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/user - 200 null application/json; charset=utf-8 8.876ms
+2025-07-29 15:25:17.874 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/user - null null
+2025-07-29 15:25:17.876 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:25:17.877 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-29 15:25:17.878 +05:30 [INF] Route matched with {action = "GetUsers", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetUsers() on controller HealtcareApi.Controllers.UserController (HealtcareApi).
+2025-07-29 15:25:17.883 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+2025-07-29 15:25:17.885 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+ListSelectIterator`2[[HealtcareApi.Models.User, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[HealtcareApi.Dtos.User.UserDtos, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 15:25:17.886 +05:30 [INF] Executed action HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi) in 6.3229ms
+2025-07-29 15:25:17.887 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-29 15:25:17.888 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/user - 200 null application/json; charset=utf-8 13.805ms
+2025-07-29 15:25:26.923 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:25:26.923 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:25:26.924 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 1.3267ms
+2025-07-29 15:25:26.926 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:25:26.926 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:25:26.927 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:25:26.927 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:25:26.932 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:25:27.056 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:25:27.155 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:25:27.159 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:25:27.159 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:25:27.160 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 231.9689ms
+2025-07-29 15:25:27.160 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:25:27.161 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 235.2491ms
+2025-07-29 15:25:51.579 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:25:51.579 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:25:51.580 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 0.723ms
+2025-07-29 15:25:51.582 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:25:51.582 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:25:51.583 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:25:51.583 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:25:51.587 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:25:51.699 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:25:51.787 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:25:51.791 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:25:51.791 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:25:51.792 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 208.3439ms
+2025-07-29 15:25:51.792 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:25:51.793 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 210.9102ms
+2025-07-29 15:28:12.517 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/user - null null
+2025-07-29 15:28:12.518 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:28:12.518 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-29 15:28:12.519 +05:30 [INF] Route matched with {action = "GetUsers", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetUsers() on controller HealtcareApi.Controllers.UserController (HealtcareApi).
+2025-07-29 15:28:12.523 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+2025-07-29 15:28:12.525 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+ListSelectIterator`2[[HealtcareApi.Models.User, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[HealtcareApi.Dtos.User.UserDtos, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 15:28:12.526 +05:30 [INF] Executed action HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi) in 6.6043ms
+2025-07-29 15:28:12.527 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-29 15:28:12.527 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/user - 200 null application/json; charset=utf-8 10.1122ms
+2025-07-29 15:28:30.529 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:28:30.529 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:28:30.529 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 0.9014ms
+2025-07-29 15:28:30.531 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:28:30.531 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:28:30.532 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:28:30.532 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:28:30.535 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:28:30.684 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:28:30.789 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:28:30.793 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:28:30.794 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:28:30.794 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 261.972ms
+2025-07-29 15:28:30.795 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:28:30.795 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 264.216ms
+2025-07-29 15:28:37.963 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:28:37.964 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:28:37.964 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 1.3152ms
+2025-07-29 15:28:37.966 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:28:37.967 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:28:37.967 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:28:37.968 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:28:37.970 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:28:38.097 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:28:38.198 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:28:38.202 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:28:38.203 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:28:38.204 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 235.6557ms
+2025-07-29 15:28:38.204 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:28:38.205 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 238.951ms
+2025-07-29 15:28:38.658 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:28:38.659 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:28:38.659 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:28:38.660 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:28:38.663 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:28:38.811 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:28:38.873 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:28:38.874 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:28:38.874 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:28:38.874 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:28:38.877 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:28:38.911 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:28:38.915 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:28:38.915 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:28:38.915 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 254.9149ms
+2025-07-29 15:28:38.916 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:28:38.916 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 258.2492ms
+2025-07-29 15:28:38.976 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:28:39.077 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:28:39.079 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:28:39.080 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:28:39.080 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:28:39.080 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:28:39.081 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 205.9398ms
+2025-07-29 15:28:39.081 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:28:39.081 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:28:39.081 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:28:39.082 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 208.4722ms
+2025-07-29 15:28:39.084 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:28:39.182 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:28:39.272 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:28:39.275 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:28:39.275 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:28:39.276 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 193.9773ms
+2025-07-29 15:28:39.276 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:28:39.277 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 197.1524ms
+2025-07-29 15:30:06.203 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-29 15:30:06.204 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:30:06.205 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 15:30:06.210 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-29 15:30:06.224 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-29 15:30:06.246 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 15:30:06.253 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 42.5968ms
+2025-07-29 15:30:06.254 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 15:30:06.255 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 51.5365ms
+2025-07-29 15:30:16.112 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-29 15:30:16.112 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:30:16.114 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 15:30:16.115 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-29 15:30:16.119 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-29 15:30:16.120 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 15:30:16.121 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 5.3612ms
+2025-07-29 15:30:16.121 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 15:30:16.122 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 10.0269ms
+2025-07-29 15:30:40.272 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-29 15:30:40.272 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:30:40.273 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 15:30:40.274 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-29 15:30:40.278 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-29 15:30:40.280 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 15:30:40.282 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 7.1906ms
+2025-07-29 15:30:40.282 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 15:30:40.283 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 11.2388ms
+2025-07-29 15:32:44.775 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:32:44.775 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:32:44.776 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 1.6161ms
+2025-07-29 15:32:44.779 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:32:44.779 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:32:44.780 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:44.781 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:32:44.786 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:44.955 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:45.111 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:32:45.115 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:32:45.116 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:32:45.117 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 335.7935ms
+2025-07-29 15:32:45.117 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:45.118 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 339.1534ms
+2025-07-29 15:32:46.185 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:32:46.185 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:32:46.186 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:46.187 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:32:46.190 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:46.348 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:46.450 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:32:46.453 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:32:46.453 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:32:46.454 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 266.0189ms
+2025-07-29 15:32:46.454 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:46.454 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 269.6517ms
+2025-07-29 15:32:46.503 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:32:46.503 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:32:46.504 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:46.504 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:32:46.506 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:46.607 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:46.703 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:32:46.706 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:32:46.706 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:32:46.707 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:46.707 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:32:46.708 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:32:46.708 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:32:46.709 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 204.9483ms
+2025-07-29 15:32:46.710 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:46.710 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 207.6801ms
+2025-07-29 15:32:46.711 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:46.817 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:46.885 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:32:46.885 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:32:46.886 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:46.886 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:32:46.888 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:46.916 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:32:46.918 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:32:46.918 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:32:46.919 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 210.1401ms
+2025-07-29 15:32:46.919 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:46.920 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 214.1174ms
+2025-07-29 15:32:46.988 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:47.052 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:32:47.053 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:32:47.053 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:47.054 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:32:47.055 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:47.082 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:32:47.084 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:32:47.085 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:32:47.085 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 198.8958ms
+2025-07-29 15:32:47.086 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:47.086 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 201.2222ms
+2025-07-29 15:32:47.155 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:47.221 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:32:47.222 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:32:47.222 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:47.223 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:32:47.226 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:47.284 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:32:47.287 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:32:47.287 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:32:47.288 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 234.1491ms
+2025-07-29 15:32:47.288 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:47.289 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 236.363ms
+2025-07-29 15:32:47.353 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:47.378 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:32:47.379 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:32:47.379 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:47.380 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:32:47.382 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:47.466 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:32:47.468 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:32:47.469 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:32:47.469 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 245.5855ms
+2025-07-29 15:32:47.469 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:47.470 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 248.7333ms
+2025-07-29 15:32:47.493 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:32:47.598 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:32:47.601 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:32:47.602 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:32:47.602 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 222.091ms
+2025-07-29 15:32:47.603 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:32:47.604 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 225.6781ms
+2025-07-29 15:33:47.797 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/user - null null
+2025-07-29 15:33:47.798 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:33:47.798 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-29 15:33:47.799 +05:30 [INF] Route matched with {action = "GetUsers", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetUsers() on controller HealtcareApi.Controllers.UserController (HealtcareApi).
+2025-07-29 15:33:47.801 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+2025-07-29 15:33:47.801 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+ListSelectIterator`2[[HealtcareApi.Models.User, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[HealtcareApi.Dtos.User.UserDtos, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 15:33:47.802 +05:30 [INF] Executed action HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi) in 3.0566ms
+2025-07-29 15:33:47.803 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-29 15:33:47.803 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/user - 200 null application/json; charset=utf-8 5.7388ms
+2025-07-29 15:33:53.667 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-29 15:33:53.668 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:33:53.668 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 15:33:53.669 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-29 15:33:53.672 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-29 15:33:53.673 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 15:33:53.673 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 4.1105ms
+2025-07-29 15:33:53.674 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 15:33:53.674 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 6.9494ms
+2025-07-29 15:35:42.109 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:35:42.111 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:35:42.112 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 2.1041ms
+2025-07-29 15:35:42.114 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:35:42.115 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:35:42.116 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:35:42.117 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:35:42.124 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:35:42.318 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:35:42.487 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:35:42.493 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:35:42.493 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:35:42.494 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 376.9772ms
+2025-07-29 15:35:42.495 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:35:42.495 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 381.4695ms
+2025-07-29 15:35:43.898 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:35:43.898 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:35:43.899 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:35:43.900 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:35:43.902 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:35:44.004 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:35:44.100 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:35:44.104 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:35:44.104 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:35:44.105 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 204.519ms
+2025-07-29 15:35:44.105 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:35:44.106 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 207.9346ms
+2025-07-29 15:35:44.329 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:35:44.330 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:35:44.330 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:35:44.331 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:35:44.334 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:35:44.493 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:35:44.588 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:35:44.592 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:35:44.594 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:35:44.595 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 263.5406ms
+2025-07-29 15:35:44.596 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:35:44.600 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 271.0696ms
+2025-07-29 15:35:49.648 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:35:49.649 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:35:49.650 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 1.6759ms
+2025-07-29 15:35:49.652 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:35:49.653 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:35:49.654 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:35:49.655 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:35:49.658 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:35:49.808 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:35:49.915 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:35:49.919 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:35:49.919 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:35:49.920 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 264.1193ms
+2025-07-29 15:35:49.920 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:35:49.920 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 268.0776ms
+2025-07-29 15:35:58.991 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:35:58.993 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:35:58.994 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 2.4484ms
+2025-07-29 15:35:58.996 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:35:58.997 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:35:58.997 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:35:58.998 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:35:59.001 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:35:59.093 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:35:59.171 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:35:59.173 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:35:59.173 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:35:59.173 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 174.7601ms
+2025-07-29 15:35:59.174 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:35:59.174 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 178.0225ms
+2025-07-29 15:36:00.403 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:00.404 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:00.405 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:00.405 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:00.408 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:00.498 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:00.579 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:00.583 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:00.584 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:00.584 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 178.6497ms
+2025-07-29 15:36:00.585 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:00.585 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 181.4125ms
+2025-07-29 15:36:00.628 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:00.629 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:00.629 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:00.629 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:00.633 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:00.718 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:00.795 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:00.797 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:00.798 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:00.798 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 168.1802ms
+2025-07-29 15:36:00.799 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:00.799 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 170.6923ms
+2025-07-29 15:36:00.821 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:00.822 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:00.822 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:00.822 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:00.824 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:00.904 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:00.981 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:00.983 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:00.984 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:00.986 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:00.986 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 163.4939ms
+2025-07-29 15:36:00.987 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:00.987 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:00.987 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:00.988 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 166.512ms
+2025-07-29 15:36:00.988 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:00.990 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:01.075 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:01.144 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:01.144 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:01.145 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:01.145 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:01.147 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:01.155 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:01.157 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:01.157 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:01.158 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 168.9997ms
+2025-07-29 15:36:01.158 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:01.159 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 172.6995ms
+2025-07-29 15:36:01.229 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:01.309 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:01.311 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:01.312 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:01.312 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 166.6549ms
+2025-07-29 15:36:01.312 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:01.312 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 168.4458ms
+2025-07-29 15:36:01.439 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:01.440 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:01.441 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:01.441 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:01.444 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:01.540 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:01.589 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:01.590 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:01.590 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:01.590 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:01.593 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:01.623 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:01.626 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:01.627 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:01.627 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 185.0603ms
+2025-07-29 15:36:01.627 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:01.628 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 188.4741ms
+2025-07-29 15:36:01.676 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:01.756 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:01.758 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:01.758 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:01.759 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 167.8535ms
+2025-07-29 15:36:01.759 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:01.759 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 169.8072ms
+2025-07-29 15:36:16.869 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:36:16.870 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:16.870 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 0.9442ms
+2025-07-29 15:36:16.873 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:16.873 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:16.874 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:16.874 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:16.877 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:16.967 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:17.052 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:17.055 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:17.056 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:17.056 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 181.2636ms
+2025-07-29 15:36:17.056 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:17.057 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 184.1338ms
+2025-07-29 15:36:27.400 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:36:27.400 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:27.401 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 0.9546ms
+2025-07-29 15:36:27.403 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:27.403 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:27.403 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:27.404 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:27.405 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:27.499 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:27.582 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:27.584 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:27.585 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:27.585 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 181.4542ms
+2025-07-29 15:36:27.586 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:27.586 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 183.7116ms
+2025-07-29 15:36:28.645 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:28.646 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:28.647 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:28.647 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:28.650 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:28.767 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:28.863 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:28.865 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:28.866 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:28.866 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 218.1954ms
+2025-07-29 15:36:28.867 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:28.867 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 222.2984ms
+2025-07-29 15:36:28.881 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:28.881 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:28.881 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:28.882 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:28.883 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:28.984 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:29.056 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:29.057 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:29.057 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:29.057 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:29.059 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:29.074 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:29.076 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:29.076 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:29.077 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 194.7324ms
+2025-07-29 15:36:29.077 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:29.078 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 197.1904ms
+2025-07-29 15:36:29.154 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:29.257 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:29.259 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:29.259 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:29.259 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 201.4498ms
+2025-07-29 15:36:29.260 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:29.260 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 204.0602ms
+2025-07-29 15:36:53.718 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:36:53.719 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:53.720 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 1.6175ms
+2025-07-29 15:36:53.722 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:36:53.723 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:36:53.723 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:53.724 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:36:53.728 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:53.881 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:36:53.973 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:36:53.976 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:36:53.977 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:36:53.978 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 253.7019ms
+2025-07-29 15:36:53.978 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:36:53.979 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 256.66ms
+2025-07-29 15:37:07.717 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-29 15:37:07.717 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:37:07.718 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 15:37:07.718 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-29 15:37:07.721 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-29 15:37:07.721 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 15:37:07.722 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 3.3216ms
+2025-07-29 15:37:07.722 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 15:37:07.723 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 5.8346ms
+2025-07-29 15:37:27.876 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-29 15:37:27.876 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:37:27.877 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 15:37:27.877 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-29 15:37:27.879 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-29 15:37:27.879 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 15:37:27.880 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 2.3424ms
+2025-07-29 15:37:27.880 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 15:37:27.881 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 4.5228ms
+2025-07-29 15:37:39.098 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 15:37:39.099 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:37:39.100 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 1.6101ms
+2025-07-29 15:37:39.102 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 15:37:39.103 +05:30 [INF] CORS policy execution successful.
+2025-07-29 15:37:39.104 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:37:39.104 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 15:37:39.107 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:37:39.265 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 15:37:39.412 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 15:37:39.416 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 15:37:39.417 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 15:37:39.417 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 312.7486ms
+2025-07-29 15:37:39.418 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 15:37:39.418 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 315.8159ms
+2025-07-29 16:03:44.538 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-29 16:03:44.538 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:03:44.538 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 16:03:44.539 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-29 16:03:44.544 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-29 16:03:44.545 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 16:03:44.545 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 5.7761ms
+2025-07-29 16:03:44.546 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 16:03:44.546 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 8.664ms
+2025-07-29 16:03:55.494 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 16:03:55.495 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:03:55.496 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 1.323ms
+2025-07-29 16:03:55.498 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 36
+2025-07-29 16:03:55.499 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:03:55.500 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:03:55.501 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:03:55.505 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:03:55.662 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:03:55.813 +05:30 [INF] User Allu logged in successfully.
+2025-07-29 16:03:55.819 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 16:03:55.820 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 16:03:55.820 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 319.105ms
+2025-07-29 16:03:55.821 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:03:55.821 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 322.7409ms
+2025-07-29 16:03:57.003 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-29 16:03:57.003 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:03:57.004 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 16:03:57.005 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-29 16:03:57.011 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-29 16:03:57.012 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 16:03:57.013 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 7.3453ms
+2025-07-29 16:03:57.014 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 16:03:57.014 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 11.6268ms
+2025-07-29 16:03:59.795 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/patient - null null
+2025-07-29 16:03:59.795 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:03:59.796 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.PatientController.GetAllPatients (HealtcareApi)'
+2025-07-29 16:03:59.800 +05:30 [INF] Route matched with {action = "GetAllPatients", controller = "Patient"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Patient]]] GetAllPatients() on controller HealtcareApi.Controllers.PatientController (HealtcareApi).
+2025-07-29 16:03:59.813 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[PatientId], [p].[Address], [p].[CreatedAt], [p].[DateOfBirth], [p].[Email], [p].[FirstName], [p].[Gender], [p].[LastName], [p].[PhoneNumber]
+FROM [Patients] AS [p]
+2025-07-29 16:03:59.831 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Patient, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 16:03:59.834 +05:30 [INF] Executed action HealtcareApi.Controllers.PatientController.GetAllPatients (HealtcareApi) in 33.0134ms
+2025-07-29 16:03:59.834 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.PatientController.GetAllPatients (HealtcareApi)'
+2025-07-29 16:03:59.835 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/patient - 200 null application/json; charset=utf-8 39.7491ms
+2025-07-29 16:04:06.961 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-29 16:04:06.962 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/patient - null null
+2025-07-29 16:04:06.962 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:04:06.962 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:04:06.963 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 16:04:06.963 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.PatientController.GetAllPatients (HealtcareApi)'
+2025-07-29 16:04:06.964 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-29 16:04:06.965 +05:30 [INF] Route matched with {action = "GetAllPatients", controller = "Patient"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Patient]]] GetAllPatients() on controller HealtcareApi.Controllers.PatientController (HealtcareApi).
+2025-07-29 16:04:06.966 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-29 16:04:06.967 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 16:04:06.968 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 3.4821ms
+2025-07-29 16:04:06.969 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 16:04:06.970 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 8.6591ms
+2025-07-29 16:04:06.976 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[PatientId], [p].[Address], [p].[CreatedAt], [p].[DateOfBirth], [p].[Email], [p].[FirstName], [p].[Gender], [p].[LastName], [p].[PhoneNumber]
+FROM [Patients] AS [p]
+2025-07-29 16:04:06.977 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Patient, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 16:04:06.977 +05:30 [INF] Executed action HealtcareApi.Controllers.PatientController.GetAllPatients (HealtcareApi) in 12.2287ms
+2025-07-29 16:04:06.978 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.PatientController.GetAllPatients (HealtcareApi)'
+2025-07-29 16:04:06.978 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/patient - 200 null application/json; charset=utf-8 16.8135ms
+2025-07-29 16:04:18.991 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-29 16:04:18.992 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:04:18.992 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 16:04:18.993 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-29 16:04:18.995 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-29 16:04:18.996 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 16:04:18.996 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 2.9205ms
+2025-07-29 16:04:18.997 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 16:04:18.997 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 6.1184ms
+2025-07-29 16:04:31.056 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 16:04:31.056 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:04:31.056 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 0.9177ms
+2025-07-29 16:04:31.058 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 16:04:31.059 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:04:31.059 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:04:31.059 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:04:31.062 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:04:31.179 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:04:31.288 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 16:04:31.290 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 16:04:31.291 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 16:04:31.291 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 230.9385ms
+2025-07-29 16:04:31.292 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:04:31.293 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 234.0557ms
+2025-07-29 16:04:36.692 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-29 16:04:36.692 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:04:36.694 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 16:04:36.695 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-29 16:04:36.697 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-29 16:04:36.700 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 16:04:36.701 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 5.5412ms
+2025-07-29 16:04:36.702 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 16:04:36.702 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 10.28ms
+2025-07-29 16:05:26.579 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 16:05:26.579 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:05:26.580 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 0.9977ms
+2025-07-29 16:05:26.583 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 40
+2025-07-29 16:05:26.583 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:05:26.584 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:05:26.584 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:05:26.589 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:05:26.677 +05:30 [INF] Executing UnauthorizedObjectResult, writing value of type '<>f__AnonymousType1`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-07-29 16:05:26.677 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 92.2064ms
+2025-07-29 16:05:26.677 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:05:26.678 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 401 null application/json; charset=utf-8 95.1611ms
+2025-07-29 16:05:54.055 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 16:05:54.056 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:05:54.056 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 0.988ms
+2025-07-29 16:05:54.059 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 29
+2025-07-29 16:05:54.059 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:05:54.059 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:05:54.059 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:05:54.062 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:05:54.063 +05:30 [INF] Executing NotFoundObjectResult, writing value of type '<>f__AnonymousType1`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-07-29 16:05:54.063 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 3.6721ms
+2025-07-29 16:05:54.064 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:05:54.064 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 404 null application/json; charset=utf-8 5.4654ms
+2025-07-29 16:05:57.606 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 29
+2025-07-29 16:05:57.606 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:05:57.607 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:05:57.607 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:05:57.609 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:05:57.609 +05:30 [INF] Executing NotFoundObjectResult, writing value of type '<>f__AnonymousType1`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-07-29 16:05:57.610 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 2.38ms
+2025-07-29 16:05:57.610 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:05:57.611 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 404 null application/json; charset=utf-8 4.815ms
+2025-07-29 16:23:17.556 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 16:23:17.558 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:23:17.558 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 2.0726ms
+2025-07-29 16:23:17.560 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 16:23:17.561 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:23:17.561 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:23:17.562 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:23:17.571 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:23:17.670 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:23:17.775 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 16:23:17.780 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 16:23:17.781 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 16:23:17.781 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 219.3766ms
+2025-07-29 16:23:17.782 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:23:17.782 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 222.3521ms
+2025-07-29 16:27:23.636 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/Auth/login - application/json 59
+2025-07-29 16:27:23.646 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2025-07-29 16:27:23.660 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2025-07-29 16:27:23.661 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:27:23.661 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:27:23.666 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:27:23.666 +05:30 [INF] Executing NotFoundObjectResult, writing value of type '<>f__AnonymousType1`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-07-29 16:27:23.667 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 5.3771ms
+2025-07-29 16:27:23.667 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:27:23.668 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/Auth/login - 404 null application/json; charset=utf-8 31.7321ms
+2025-07-29 16:27:53.288 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/Auth/login - application/json 54
+2025-07-29 16:27:53.289 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2025-07-29 16:27:53.290 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2025-07-29 16:27:53.290 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:27:53.291 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:27:53.294 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:27:53.387 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:27:53.474 +05:30 [INF] User Abhishek logged in successfully.
+2025-07-29 16:27:53.479 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 16:27:53.479 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 16:27:53.480 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 188.7556ms
+2025-07-29 16:27:53.480 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:27:53.480 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/Auth/login - 200 null application/json; charset=utf-8 192.397ms
+2025-07-29 16:28:13.610 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/Auth/login - application/json 54
+2025-07-29 16:28:13.660 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:28:13.660 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:28:13.662 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:28:13.766 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:28:13.855 +05:30 [INF] User Abhishek logged in successfully.
+2025-07-29 16:28:13.858 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 16:28:13.858 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 16:28:13.859 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 198.2215ms
+2025-07-29 16:28:13.859 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:28:13.860 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/Auth/login - 200 null application/json; charset=utf-8 249.5726ms
+2025-07-29 16:28:55.338 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/Auth/login - application/json 54
+2025-07-29 16:28:55.340 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.GetUserById (HealtcareApi)'
+2025-07-29 16:28:55.347 +05:30 [INF] Route matched with {action = "GetUserById", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[HealtcareApi.Models.User]] GetUserById(Int32) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:28:55.356 +05:30 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2025-07-29 16:28:55.372 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.GetUserById (HealtcareApi) in 24.0594ms
+2025-07-29 16:28:55.372 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.GetUserById (HealtcareApi)'
+2025-07-29 16:28:55.372 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/Auth/login - 400 null application/problem+json; charset=utf-8 34.0194ms
+2025-07-29 16:29:25.350 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/Auth/Auth-endpoint - application/json 54
+2025-07-29 16:29:25.357 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.AuthCheck (HealtcareApi)'
+2025-07-29 16:29:25.359 +05:30 [INF] Route matched with {action = "AuthCheck", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult AuthCheck() on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:29:25.359 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.String'.
+2025-07-29 16:29:25.360 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.AuthCheck (HealtcareApi) in 0.79ms
+2025-07-29 16:29:25.360 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.AuthCheck (HealtcareApi)'
+2025-07-29 16:29:25.360 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/Auth/Auth-endpoint - 200 null text/plain; charset=utf-8 10.2441ms
+2025-07-29 16:29:45.985 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/Auth/login - application/json 55
+2025-07-29 16:29:45.986 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:29:45.986 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:29:45.989 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:29:46.067 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:29:46.147 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 16:29:46.151 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 16:29:46.151 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 16:29:46.151 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 165.0069ms
+2025-07-29 16:29:46.152 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:29:46.152 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/Auth/login - 200 null application/json; charset=utf-8 166.6632ms
+2025-07-29 16:30:01.820 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/Auth/Auth-endpoint - application/json 55
+2025-07-29 16:30:01.823 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.AuthCheck (HealtcareApi)'
+2025-07-29 16:30:01.823 +05:30 [INF] Route matched with {action = "AuthCheck", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.ActionResult AuthCheck() on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:30:01.823 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.String'.
+2025-07-29 16:30:01.824 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.AuthCheck (HealtcareApi) in 1.0137ms
+2025-07-29 16:30:01.825 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.AuthCheck (HealtcareApi)'
+2025-07-29 16:30:01.825 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/Auth/Auth-endpoint - 200 null text/plain; charset=utf-8 5.2308ms
+2025-07-29 16:32:59.249 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 16:32:59.249 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:32:59.249 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 0.7371ms
+2025-07-29 16:32:59.251 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 42
+2025-07-29 16:32:59.251 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:32:59.251 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:32:59.252 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:32:59.255 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:32:59.255 +05:30 [INF] Executing NotFoundObjectResult, writing value of type '<>f__AnonymousType1`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-07-29 16:32:59.256 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 3.7918ms
+2025-07-29 16:32:59.256 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:32:59.256 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 404 null application/json; charset=utf-8 5.4879ms
+2025-07-29 16:33:03.577 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 16:33:03.577 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:33:03.578 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:33:03.578 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:33:03.581 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:33:03.708 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:33:03.795 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 16:33:03.800 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 16:33:03.801 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 16:33:03.801 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 222.3993ms
+2025-07-29 16:33:03.802 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:33:03.803 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 226.5326ms
+2025-07-29 16:35:20.276 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - null null
+2025-07-29 16:35:20.277 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:35:20.277 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5261/api/auth/login - 204 null null 1.6113ms
+2025-07-29 16:35:20.280 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5261/api/auth/login - application/json 41
+2025-07-29 16:35:20.280 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:35:20.281 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:35:20.281 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(HealtcareApi.Dtos.AuthDto) on controller HealtcareApi.Controllers.AuthController (HealtcareApi).
+2025-07-29 16:35:20.286 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:35:20.368 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2025-07-29 16:35:20.442 +05:30 [INF] User newDoc logged in successfully.
+2025-07-29 16:35:20.446 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Users] SET [RefreshToken] = @p0, [RefreshTokenExpiry] = @p1
+OUTPUT 1
+WHERE [UserId] = @p2;
+2025-07-29 16:35:20.446 +05:30 [INF] Executing OkObjectResult, writing value of type 'HealtcareApi.Dtos.User.TokenResponseDto'.
+2025-07-29 16:35:20.446 +05:30 [INF] Executed action HealtcareApi.Controllers.AuthController.Login (HealtcareApi) in 164.8298ms
+2025-07-29 16:35:20.447 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.AuthController.Login (HealtcareApi)'
+2025-07-29 16:35:20.447 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5261/api/auth/login - 200 null application/json; charset=utf-8 167.4185ms
+2025-07-29 16:35:28.825 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-29 16:35:28.825 +05:30 [INF] CORS policy execution successful.
+2025-07-29 16:35:28.825 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 16:35:28.826 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-29 16:35:28.829 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-29 16:35:28.831 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-29 16:35:28.831 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 4.9884ms
+2025-07-29 16:35:28.832 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-29 16:35:28.833 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 8.1697ms

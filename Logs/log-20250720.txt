@@ -1,0 +1,22 @@
+2025-07-20 16:18:20.695 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/user - null null
+2025-07-20 16:18:20.704 +05:30 [INF] CORS policy execution successful.
+2025-07-20 16:18:20.705 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-20 16:18:20.706 +05:30 [INF] Route matched with {action = "GetUsers", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetUsers() on controller HealtcareApi.Controllers.UserController (HealtcareApi).
+2025-07-20 16:18:20.735 +05:30 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+2025-07-20 16:18:20.739 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+ListSelectIterator`2[[HealtcareApi.Models.User, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[HealtcareApi.Dtos.User.UserDtos, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-20 16:18:20.740 +05:30 [INF] Executed action HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi) in 32.4089ms
+2025-07-20 16:18:20.741 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-20 16:18:20.742 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/user - 200 null application/json; charset=utf-8 47.3441ms
+2025-07-20 16:50:38.080 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/user - null null
+2025-07-20 16:50:38.082 +05:30 [INF] CORS policy execution successful.
+2025-07-20 16:50:38.083 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-20 16:50:38.083 +05:30 [INF] Route matched with {action = "GetUsers", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetUsers() on controller HealtcareApi.Controllers.UserController (HealtcareApi).
+2025-07-20 16:50:38.118 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[UserId], [u].[CreatedAt], [u].[Email], [u].[PasswordHash], [u].[RefreshToken], [u].[RefreshTokenExpiry], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+2025-07-20 16:50:38.121 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+ListSelectIterator`2[[HealtcareApi.Models.User, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[HealtcareApi.Dtos.User.UserDtos, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-20 16:50:38.122 +05:30 [INF] Executed action HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi) in 38.0313ms
+2025-07-20 16:50:38.123 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.UserController.GetUsers (HealtcareApi)'
+2025-07-20 16:50:38.124 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/user - 200 null application/json; charset=utf-8 43.2363ms

@@ -1,0 +1,44 @@
+2025-07-12 16:09:31.432 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/patient - null null
+2025-07-12 16:09:31.451 +05:30 [INF] CORS policy execution successful.
+2025-07-12 16:09:31.452 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.PatientController.GetPatient (HealtcareApi)'
+2025-07-12 16:09:31.453 +05:30 [INF] Route matched with {action = "GetPatient", controller = "Patient"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Patient]]] GetPatient() on controller HealtcareApi.Controllers.PatientController (HealtcareApi).
+2025-07-12 16:09:31.435 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-12 16:09:31.458 +05:30 [INF] CORS policy execution successful.
+2025-07-12 16:09:31.459 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-12 16:09:31.460 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-12 16:09:31.633 +05:30 [INF] Executed DbCommand (43ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[PatientId], [p].[Address], [p].[CreatedAt], [p].[DateOfBirth], [p].[Email], [p].[FirstName], [p].[Gender], [p].[LastName], [p].[PhoneNumber]
+FROM [Patients] AS [p]
+2025-07-12 16:09:31.636 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Patient, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-12 16:09:31.636 +05:30 [INF] Executed action HealtcareApi.Controllers.PatientController.GetPatient (HealtcareApi) in 181.3535ms
+2025-07-12 16:09:31.637 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.PatientController.GetPatient (HealtcareApi)'
+2025-07-12 16:09:31.638 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/patient - 200 null application/json; charset=utf-8 205.9505ms
+2025-07-12 16:09:31.654 +05:30 [INF] Executed DbCommand (30ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-12 16:09:31.663 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-12 16:09:31.666 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 203.5773ms
+2025-07-12 16:09:31.667 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-12 16:09:31.668 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 232.8961ms
+2025-07-12 16:09:35.197 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/doctor - null null
+2025-07-12 16:09:35.198 +05:30 [INF] CORS policy execution successful.
+2025-07-12 16:09:35.198 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5261/api/patient - null null
+2025-07-12 16:09:35.198 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-12 16:09:35.198 +05:30 [INF] CORS policy execution successful.
+2025-07-12 16:09:35.199 +05:30 [INF] Executing endpoint 'HealtcareApi.Controllers.PatientController.GetPatient (HealtcareApi)'
+2025-07-12 16:09:35.199 +05:30 [INF] Route matched with {action = "GetDoctors", controller = "Doctor"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Doctor]]] GetDoctors() on controller HealtcareApi.Controllers.DoctorController (HealtcareApi).
+2025-07-12 16:09:35.200 +05:30 [INF] Route matched with {action = "GetPatient", controller = "Patient"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[HealtcareApi.Models.Patient]]] GetPatient() on controller HealtcareApi.Controllers.PatientController (HealtcareApi).
+2025-07-12 16:09:35.248 +05:30 [INF] Executed DbCommand (44ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [d].[DoctorId], [d].[CreatedAt], [d].[Email], [d].[FirstName], [d].[LastName], [d].[PhoneNumber], [d].[Specialization]
+FROM [Doctors] AS [d]
+2025-07-12 16:09:35.250 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Doctor, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-12 16:09:35.253 +05:30 [INF] Executed action HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi) in 52.7682ms
+2025-07-12 16:09:35.254 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.DoctorController.GetDoctors (HealtcareApi)'
+2025-07-12 16:09:35.255 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/doctor - 200 null application/json; charset=utf-8 58.0008ms
+2025-07-12 16:09:35.288 +05:30 [INF] Executed DbCommand (87ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[PatientId], [p].[Address], [p].[CreatedAt], [p].[DateOfBirth], [p].[Email], [p].[FirstName], [p].[Gender], [p].[LastName], [p].[PhoneNumber]
+FROM [Patients] AS [p]
+2025-07-12 16:09:35.289 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[HealtcareApi.Models.Patient, HealtcareApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-07-12 16:09:35.290 +05:30 [INF] Executed action HealtcareApi.Controllers.PatientController.GetPatient (HealtcareApi) in 89.2097ms
+2025-07-12 16:09:35.290 +05:30 [INF] Executed endpoint 'HealtcareApi.Controllers.PatientController.GetPatient (HealtcareApi)'
+2025-07-12 16:09:35.292 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5261/api/patient - 200 null application/json; charset=utf-8 93.9278ms
